@@ -64,7 +64,7 @@ See [roles/drive/REFERENCE.md](../../roles/drive/REFERENCE.md) for the complete 
 | `st_drive_caddy_env` | Caddy env content: `CADDY_S3_PROTOCOL`, `CADDY_S3_HOST`, `CADDY_S3_BUCKET` for the media proxy, plus optional `CADDY_ADMIN_IP_ALLOWLIST` / `CADDY_TRUSTED_PROXIES` / `CADDY_METRICS_IP_ALLOWLIST` / `CADDY_METRICS_HOST` | _(empty, required keys)_ |
 | `st_drive_backend_run_migrations` | Run Django migrations on deploy | `true` |
 
-> Set a per-image tag only to deploy a rebuild of one image, for example `st_drive_frontend_tag: v0.25.3-1`. Remove the override before you upgrade the collection or change `st_drive_tag`.
+> Set a per-image tag only to deploy a rebuild of one image, for example `st_drive_frontend_tag: v1.1.1-1`. Remove the override before you upgrade the collection or change `st_drive_tag`.
 
 ## Network & Ports
 
@@ -197,6 +197,26 @@ on all hosts except the first to avoid duplicate migrations. For example :
 ```yaml
 st_drive_backend_run_migrations: "{{ true if inventory_hostname == ansible_play_hosts_all[0] else false }}"
 ```
+
+## Upgrading to drive v1
+
+Drive `v1.1.1` is the default `st_drive_tag`. Apply these changes when you upgrade from `v0.25`.
+
+- `RESTRICT_UPLOAD_FILE_TYPE` is no longer a boolean. The valid values are `allowlist`, `denylist`,
+  and `off`. If `st_drive_backend_env` sets it, replace `True` with `allowlist` and `False` with
+  `off`. Any other value stops the startup.
+- Since `v0.26.0`, drive reads `FILE_MIMETYPE_ALLOWED` without a prefix. If `st_drive_backend_env`
+  sets `DJANGO_FILE_MIMETYPE_ALLOWED`, rename it to `FILE_MIMETYPE_ALLOWED`.
+- `st_drive_workers_env` defaults to `st_drive_backend_env` and inherits its value. If you set
+  `st_drive_workers_env` separately, apply the same `RESTRICT_UPLOAD_FILE_TYPE` change and the
+  same `DJANGO_FILE_MIMETYPE_ALLOWED` rename there.
+- The emails use a new layout. The product name comes from `DJANGO_EMAIL_APP_NAME`, which defaults
+  to `Drive`. The French emails used `Fichiers` before. Set `DJANGO_EMAIL_APP_NAME=Fichiers` in
+  `st_drive_backend_env` to keep this name.
+- Drive removes the `drive_storage_used_bytes` metric and the item counts of the business metrics.
+  Update the dashboards and alerts that use them.
+
+The role sets the new media security headers in the Caddyfile. You do not need to take action.
 
 ## Custom Environment
 

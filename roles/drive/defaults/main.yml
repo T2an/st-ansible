@@ -9,7 +9,7 @@ st_drive_frontend_image: docker.io/lasuite/drive-frontend
 # Image repository for the drive backend.
 st_drive_backend_image: docker.io/lasuite/drive-backend
 # Tag of the drive docker images to deploy.
-st_drive_tag: v0.25.3
+st_drive_tag: v1.1.1
 # Tag of the drive frontend docker image to deploy.
 # Set it only to deploy a rebuild of this image. Remove the override before you upgrade the collection or change st_drive_tag.
 st_drive_frontend_tag: '{{ st_drive_tag }}'

@@ -33,14 +33,21 @@
 		respond "ok" 200
 	}
 
-	# Object storage — preview media (mirrors ingress_media_preview.yaml). CSP only; the
-	# preview object carries no Content-Disposition, so it renders inline in the browser.
+	# Object storage — preview media (mirrors ingress_media_preview.yaml). The client gets
+	# the Content-Disposition of the media-auth response, if any, never the one from S3.
 	# More specific than /media/* so Caddy's path-specificity ordering picks it first.
 	handle /media/preview/* {
 		route {
+			# Before forward_auth, so that a media-auth denial also carries these headers.
+			header {
+				defer
+				Content-Security-Policy "default-src 'none'; sandbox"
+				X-Content-Type-Options nosniff
+			}
 			forward_auth drive-backend:8000 {
 				uri /api/v1.0/items/media-auth/
-				copy_headers Authorization X-Amz-Date X-Amz-Content-Sha256
+				# The rename also clears a header sent by the client when media-auth sets none.
+				copy_headers Authorization X-Amz-Date X-Amz-Content-Sha256 Content-Disposition>X-Media-Content-Disposition
 				header_up X-Original-URL {http.request.uri}
 				# Backend has SECURE_SSL_REDIRECT: without this the auth subrequest
 				# is 301'd to https, the browser follows it to media-auth (no
@@ -48,17 +55,32 @@
 				header_up X-Forwarded-Proto https
 			}
 			uri replace /media/preview/ /{$CADDY_S3_BUCKET}/ 1
-			header Content-Security-Policy "default-src 'none'"
+			@media_disposition header X-Media-Content-Disposition *
+			header @media_disposition {
+				defer
+				Content-Disposition {http.request.header.X-Media-Content-Disposition}
+			}
 			reverse_proxy {$CADDY_S3_PROTOCOL}://{$CADDY_S3_HOST} {
 				header_up Host {$CADDY_S3_HOST}
+				header_up -X-Media-Content-Disposition
+				header_down -Content-Disposition
+				header_down -Content-Security-Policy
+				header_down -X-Content-Type-Options
 			}
 		}
 	}
 
-	# Object storage — file media (mirrors ingress_media.yaml). Adds Content-Disposition
-	# so the browser saves the file instead of rendering it.
+	# Object storage — file media (mirrors ingress_media.yaml). Always an attachment, so
+	# the browser saves the file instead of rendering it.
 	handle /media/* {
 		route {
+			# Before forward_auth, so that a media-auth denial also carries these headers.
+			header {
+				defer
+				Content-Security-Policy "default-src 'none'; sandbox"
+				Content-Disposition attachment
+				X-Content-Type-Options nosniff
+			}
 			forward_auth drive-backend:8000 {
 				uri /api/v1.0/items/media-auth/
 				copy_headers Authorization X-Amz-Date X-Amz-Content-Sha256
@@ -69,10 +91,11 @@
 				header_up X-Forwarded-Proto https
 			}
 			uri replace /media/ /{$CADDY_S3_BUCKET}/ 1
-			header Content-Security-Policy "default-src 'none'"
-			header Content-Disposition attachment
 			reverse_proxy {$CADDY_S3_PROTOCOL}://{$CADDY_S3_HOST} {
 				header_up Host {$CADDY_S3_HOST}
+				header_down -Content-Disposition
+				header_down -Content-Security-Policy
+				header_down -X-Content-Type-Options
 			}
 		}
 	}

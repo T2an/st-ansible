@@ -1,0 +1,4 @@
+minor_changes:
+  - "drive - the Caddy media proxy now sets ``Content-Security-Policy: default-src 'none'; sandbox`` and ``X-Content-Type-Options: nosniff`` on the media responses. It also relays the ``Content-Disposition`` of the media-auth response on ``/media/preview/``. Drive 1.0.1 expects these headers."
+breaking_changes:
+  - "drive - drive 1.1.1 changes the backend env. ``RESTRICT_UPLOAD_FILE_TYPE`` takes ``allowlist``, ``denylist`` or ``off`` instead of ``True`` or ``False``. ``DJANGO_FILE_MIMETYPE_ALLOWED`` becomes ``FILE_MIMETYPE_ALLOWED``. ``DJANGO_EMAIL_APP_NAME`` sets the product name in the emails and defaults to ``Drive``. The French emails used ``Fichiers`` before. Drive also removes the ``drive_storage_used_bytes`` metric and the item counts of the business metrics. Update the overrides in ``st_drive_backend_env``, the dashboards and the alerts, see the \"Upgrading to drive v1\" section of ``docs/01-drive/01-drive.md``."
