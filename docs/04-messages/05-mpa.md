@@ -126,6 +126,9 @@ deploy task asserts that the URL is not empty when the engine is `exav`, so a mi
 deploy early. See the [prebuilt database guide](https://exav.org/scanner/guides/prebuilt-database/) for
 how to build and size the file.
 
+Build the file with the same exav version as the daemon. exav 0.0.3 reads database format 5 only, so you
+must rebuild a database that exav 0.0.2 built.
+
 Loading the full main+daily+bytecode prebuilt database (about 352 MB) takes about 1.3 seconds and uses
 about 1 GB of RAM. The first start downloads the file before the daemon reports healthy. The systemd
 unit waits `st_messages_mpa_timeout` seconds (300 by default) for the stack: raise it on a slow link.

@@ -28,7 +28,7 @@ Installs and configures the meet application from La Suite Territoriale on Debia
 | st_meet_port | The host published port for the meet frontend. | str | no | `50300` |
 | st_meet_frontend_image | Image repository for the meet frontend. | str | no | `docker.io/lasuite/meet-frontend` |
 | st_meet_backend_image | Image repository for the meet backend. | str | no | `docker.io/lasuite/meet-backend` |
-| st_meet_tag | Tag of the meet docker image to deploy. | str | no | `v1.37.0` |
+| st_meet_tag | Tag of the meet docker image to deploy. | str | no | `v1.39.0` |
 | st_meet_frontend_tag | Tag of the meet frontend docker image to deploy. Set it only to deploy a rebuild of this image. Remove the override before you upgrade the collection or change st_meet_tag. | str | no | `{{ st_meet_tag }}` |
 | st_meet_backend_tag | Tag of the meet backend docker image to deploy. Set it only to deploy a rebuild of this image. Remove the override before you upgrade the collection or change st_meet_tag. | str | no | `{{ st_meet_tag }}` |
 | st_meet_backend_env_template | Local path to the custom template to use for meet env file. | str | no | `meet/backend_env.j2` |
@@ -49,7 +49,7 @@ Installs and configures the meet application from La Suite Territoriale on Debia
 | st_meet_livekit_valkey_image | Image repository for the livekit valkey. | str | no | `docker.io/valkey/valkey` |
 | st_meet_livekit_tag | Tag of the livekit docker image to deploy. | str | no | `v1.13.11` |
 | st_meet_livekit_caddyl4_tag | Tag of the livekit caddyl4 docker image to deploy. | str | no | `v2.11.3` |
-| st_meet_livekit_valkey_tag | Tag of the valkey docker image to deploy for livekit when using the full compose template. | str | no | `9.2.0` |
+| st_meet_livekit_valkey_tag | Tag of the valkey docker image to deploy for livekit when using the full compose template. | str | no | `9.2.1` |
 | st_meet_livekit_valkey_enabled | Deploy a local valkey in the livekit compose (single-node co-located egress). Set false when using an external shared redis. | bool | no | `True` |
 | st_meet_livekit_redis_address | Redis/valkey address (host:port) the livekit server connects to. Defaults to the local valkey; set to a shared external redis when egress runs on a different node. | str | no | `127.0.0.1:6379` |
 | st_meet_livekit_redis_username | Username for the external shared redis used by livekit and egress. Not used by the co-located local valkey, which has no auth. | str | no |  |

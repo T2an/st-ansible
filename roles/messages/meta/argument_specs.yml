@@ -408,7 +408,7 @@ argument_specs:
           - "The tag of the exav docker image to use."
           - "See https://github.com/sylvinus/exav/pkgs/container/exav."
         # renovate: datasource=docker depName=ghcr.io/sylvinus/exav
-        default: "0.0.2"
+        default: "0.0.3"
       st_messages_mpa_exav_db_url:
         type: "str"
         description:
@@ -433,7 +433,7 @@ argument_specs:
           - "The tag of the valkey docker image to use."
           - "See https://hub.docker.com/r/valkey/valkey/tags."
         # renovate: datasource=docker depName=docker.io/valkey/valkey
-        default: "9.2.0"
+        default: "9.2.1"
       st_messages_mpa_rollback_enabled:
         type: "bool"
         description: "Whether or not to trigger the rollback tasks if the mpa deployment fails."

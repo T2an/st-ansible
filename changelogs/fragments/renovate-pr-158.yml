@@ -1,0 +1,4 @@
+minor_changes:
+  - "Update ghcr.io/sylvinus/exav Docker tag to v0.0.3"
+breaking_changes:
+  - "messages: exav 0.0.3 reads database format 5 only. If ``st_messages_mpa_antivirus_engine`` is ``exav``, rebuild the ``.exavdb`` file of ``st_messages_mpa_exav_db_url`` with exav 0.0.3 before the deploy. exav 0.0.3 also stops at startup if ``st_messages_mpa_exav_env`` sets one of the seven removed ``EXAV_ICAP_*`` variables. Remove these lines."

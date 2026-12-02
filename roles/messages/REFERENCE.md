@@ -104,12 +104,12 @@ Installs and configures the Messages application from La Suite Territoriale on D
 | st_messages_mpa_clamav_config_template | Local path to the clamd.conf template. | str | no | `mpa/clamd.conf.j2` |
 | st_messages_mpa_antivirus_engine | The antivirus engine behind rspamd. `clamav` runs the clamav daemon. `exav` runs the exav daemon instead, on the same clamd protocol, and serves the prebuilt database from `st_messages_mpa_exav_db_url`. | str | no | `clamav` |
 | st_messages_mpa_exav_image | Image repository for the mpa exav. | str | no | `ghcr.io/sylvinus/exav` |
-| st_messages_mpa_exav_tag | The tag of the exav docker image to use. See https://github.com/sylvinus/exav/pkgs/container/exav. | str | no | `0.0.2` |
+| st_messages_mpa_exav_tag | The tag of the exav docker image to use. See https://github.com/sylvinus/exav/pkgs/container/exav. | str | no | `0.0.3` |
 | st_messages_mpa_exav_db_url | URL of the prebuilt `.exavdb` that exav pulls and serves. Required when the engine is `exav`. Any HTTP(S) URL. Basic auth as `user:pass@` works over `https://` only. exav re-checks the URL every 300 seconds and hot-reloads a changed file. | str | no |  |
 | st_messages_mpa_exav_env_template | Local path to the exav env file template. | str | no | `mpa/exav_env.j2` |
 | st_messages_mpa_exav_env | Content of the exav env file: extra `EXAV_*` lines, for example `EXAV_WORKERS` or `EXAV_MAX_PROCESS_BYTES`. The compose file sets `EXAV_DB_URL` from `st_messages_mpa_exav_db_url`. | str | no |  |
 | st_messages_mpa_valkey_image | Image repository for the mpa valkey. | str | no | `docker.io/valkey/valkey` |
-| st_messages_mpa_valkey_tag | The tag of the valkey docker image to use. See https://hub.docker.com/r/valkey/valkey/tags. | str | no | `9.2.0` |
+| st_messages_mpa_valkey_tag | The tag of the valkey docker image to use. See https://hub.docker.com/r/valkey/valkey/tags. | str | no | `9.2.1` |
 | st_messages_mpa_rollback_enabled | Whether or not to trigger the rollback tasks if the mpa deployment fails. | bool | no | `False` |
 | st_messages_mpa_compose_template | Local path to the custom template to use for mpa compose file. | str | no | `mpa/compose.yaml.j2` |
 | st_messages_mpa_timeout | Seconds the systemd unit waits for every container of the mpa stack to report healthy. The first exav start downloads the prebuilt database before it reports healthy. | int | no | `300` |

@@ -1,0 +1,4 @@
+minor_changes:
+  - "Update dependency suitenumerique/meet to v1.39.0"
+breaking_changes:
+  - "meet: meet 1.38.0 refuses the login of a new OIDC ``sub`` whose email already belongs to another user, unless ``OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION`` is on. Set ``OIDC_ALLOW_DUPLICATE_EMAILS=True`` in ``st_meet_backend_env`` to permit it. Do not set the two variables to ``True`` together, because the backend then stops at startup. The migrations normalize the stored user emails: ASCII letters become lowercase, spaces go, and a blank email becomes NULL. Room tokens now come from ``POST /api/v1.0/rooms/{id}/join/``, which needs a CSRF token for session callers. Update API clients that read the ``livekit`` block of the ``GET`` response. An unregistered room with a UUID as name now returns 404."
