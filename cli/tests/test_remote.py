@@ -123,6 +123,39 @@ def test_oneoff_image_override(repo, monkeypatch):
     assert " -f " not in captured["cmd"]
 
 
+def test_oneoff_timeout(repo, monkeypatch):
+    """`oneoff(timeout=...)` passes the limit in seconds to `podman run`."""
+    _drive_core(repo)
+
+    captured: dict = {}
+    monkeypatch.setattr(
+        remote,
+        "_ssh",
+        lambda host, remote_cmd, **kw: captured.update(cmd=remote_cmd) or 0,
+    )
+
+    remote.oneoff("drive", "prod", "drive", timeout="8h")
+    inner = shlex.split(captured["cmd"])[-1]
+    assert (
+        "podman-compose --podman-run-args='--timeout 28800' run --rm backend sh"
+        in inner
+    )
+
+    remote.oneoff("drive", "prod", "drive", timeout="30m", image="docker.io/x/y:1")
+    inner = shlex.split(captured["cmd"])[-1]
+    assert (
+        "podman-compose --podman-run-args='--timeout 1800' -f compose.yaml -f /dev/fd/3 run"
+        in inner
+    )
+
+    remote.oneoff("drive", "prod", "drive", timeout="0")
+    assert "--timeout" not in captured["cmd"]
+
+    assert remote.parse_duration("90") == 90
+    with pytest.raises(StCliError):
+        remote.oneoff("drive", "prod", "drive", timeout="soon")
+
+
 def test_oneoff_keeps_dollar_for_the_container(repo, monkeypatch):
     """A `$` in the command reaches the remote shell encoded, out of reach of `sudo -i`."""
     _drive_core(repo)

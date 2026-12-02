@@ -228,6 +228,14 @@ def oneoff(
             "Use a fully qualified name."
         ),
     ),
+    timeout: str = typer.Option(
+        remote.ONEOFF_TIMEOUT,
+        "--timeout",
+        help=(
+            "Maximum run time of the container (e.g. '90', '30m', '8h'). "
+            "The host stops the container after this time. Use 0 for no limit."
+        ),
+    ),
     cmd: list[str] = typer.Argument(
         None, help="Command to run (default: interactive shell)."
     ),
@@ -245,6 +253,7 @@ def oneoff(
             cmd=cmd or None,
             entrypoint=entrypoint or None,
             image=image or None,
+            timeout=timeout,
         )
 
     _run(_do)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import shlex
 import subprocess
 import sys
@@ -308,6 +309,20 @@ def logs(
     return _ssh(t.host, _as_user(t.user, inner))
 
 
+ONEOFF_TIMEOUT = "1h"
+_DURATION_UNITS = {"s": 1, "m": 60, "h": 3600}
+
+
+def parse_duration(value: str) -> int:
+    """Return the seconds in a duration such as ``90``, ``30m`` or ``8h``."""
+    match = re.fullmatch(r"(\d+)([smh]?)", value.strip())
+    if not match:
+        raise StCliError(
+            f"Invalid duration '{value}': use a number with s, m or h (e.g. 30m, 8h)."
+        )
+    return int(match[1]) * _DURATION_UNITS[match[2] or "s"]
+
+
 def oneoff(
     app: str,
     env: str,
@@ -317,13 +332,16 @@ def oneoff(
     cmd: list[str] | None = None,
     entrypoint: str | None = None,
     image: str | None = None,
+    timeout: str | None = None,
 ) -> int:
     """Open an interactive one-off container shell, or run ``cmd``, for a unit.
 
     ``entrypoint`` overrides the image entrypoint, for a container whose default
     entrypoint starts a server. ``image`` replaces the service image and keeps the
-    service environment.
+    service environment. ``timeout`` is the maximum run time of the container; ``0``
+    or ``None`` sets no limit.
     """
+    max_seconds = parse_duration(timeout) if timeout else 0
     t = resolve_target(app, env, component, host=host, pick=True)
     opts = "--rm"
     if entrypoint:  # --entrypoint must precede the service name
@@ -332,6 +350,10 @@ def oneoff(
     default_cmd = [] if entrypoint else ["sh"]
     run_cmd = "".join(f" {shlex.quote(c)}" for c in cmd or default_cmd)
     compose = "podman-compose"
+    if max_seconds:
+        # podman enforces the limit on the host, also after the ssh session ends.
+        run_args = shlex.quote(f"--timeout {max_seconds}")
+        compose += f" --podman-run-args={run_args}"
     prefix = override = ""
     if image:
         unknown = shlex.quote(f"Service '{service}' is not in compose.yaml.")
@@ -350,7 +372,8 @@ def oneoff(
         f"{compose} run {opts} {shlex.quote(service)}{run_cmd}{override}"
     )
     with_image = f" with image {image}" if image else ""
-    ui.info(f"One-off on {t.host}: {service}{with_image} ({t.remote_dir})")
+    limit = f", stops after {timeout}" if max_seconds else ""
+    ui.info(f"One-off on {t.host}: {service}{with_image} ({t.remote_dir}){limit}")
     return _ssh(t.host, _as_user(t.user, inner))
 
 

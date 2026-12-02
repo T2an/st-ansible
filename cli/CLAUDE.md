@@ -58,6 +58,8 @@ Committed by the operator, per `(app, env, component)`:
   `oneoff --image` passes a compose override on file descriptor 3, as a second
   `-f` after `compose.yaml`. `sudo -i` does not escape `$`, so `_as_user`
   base64-encodes a command that contains `$`.
+  `oneoff --timeout` (default `1h`) becomes `podman run --timeout`, so the
+  host stops a forgotten container also after the ssh session ends.
 - **generate-keypairs** (`cmd/generate_keypairs.py`, file-scanner only): local
   Ed25519 keygen plus a wiring summary, writing nothing anywhere. Default mode
   mints caller keypairs (issuer-name loop) and prints the `JWT_ISSUER_KEYS`

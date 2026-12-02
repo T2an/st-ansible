@@ -15,6 +15,10 @@ st-cli ps <app> <env>
 # Launch a oneoff for further python debugging
 st-cli oneoff <app> <env> -- python manage.py shell
 
+# The host stops a oneoff container after 1 hour
+# Set another limit for a long command, or 0 for no limit
+st-cli oneoff <app> <env> --timeout 24h -- python manage.py <long command>
+
 # Launch a oneoff from another image, with the environment, networks and volumes of the service
 # The image has no default, so use a fully qualified name and pin a tag or a digest
 # The image receives the secrets of the service, so use an image you trust
