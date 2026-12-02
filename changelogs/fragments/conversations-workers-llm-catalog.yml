@@ -1,0 +1,2 @@
+bugfixes:
+  - "conversations: mount the ``st_conversations_llm_configuration_src`` catalog in the worker container too. The worker reads the same catalog as the backend."

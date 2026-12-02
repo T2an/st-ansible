@@ -153,15 +153,16 @@ the same provider.
 
 For several models, fallback models, or an OCR model, set `st_conversations_llm_configuration_src`.
 Its value is the absolute path of a catalog JSON file on the Ansible controller. The role
-copies the file to the host as `llm.json` and mounts it read-only over the backend's
-`/app/conversations/configuration/llm/default.json`. Set `LLM_FALLBACK_MODEL_HRID_1` and
+copies the file to the host as `llm.json` and mounts it read-only over
+`/app/conversations/configuration/llm/default.json` in the backend container and in the
+worker container. Set `LLM_FALLBACK_MODEL_HRID_1` and
 `LLM_FALLBACK_MODEL_HRID_2` in the backend env to name the fallback models. See the upstream
 [LLM configuration guide](https://github.com/suitenumerique/conversations/blob/main/docs/llm-configuration.md)
 for the catalog file format.
 
 > [!NOTE]
-> The backend caches the catalog at boot. Restart the `conversations` service after you edit
-> `st_conversations_llm_configuration_src` for the change to take effect.
+> The backend caches the catalog at boot. Restart the `conversations` service and the `workers`
+> service after you edit `st_conversations_llm_configuration_src` for the change to take effect.
 
 ## Optional Features
 

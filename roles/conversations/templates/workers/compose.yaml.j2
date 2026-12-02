@@ -16,3 +16,7 @@ services:
       # The ping imports the whole Django app first. Podman reports -1 past the timeout.
       timeout: 30s
       start_interval: 5s
+{% if st_conversations_llm_configuration_src is defined and st_conversations_llm_configuration_src | length > 0 %}
+    volumes:
+      - {{ st_conversations_workers_dir }}/llm.json:/app/conversations/configuration/llm/default.json:ro
+{% endif %}
