@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: suitenumerique.st.podman
-Version: 0.7.2
+Version: 0.8.0
 This role deploys a rootless podman base for La Suite Territoriale applications.
 
 Tags: suiteterritoriale, system, podman, rootless

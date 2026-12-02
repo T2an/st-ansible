@@ -2,61 +2,123 @@
 
 **Topics**
 
-- <a href="#v0-7-2">v0\.7\.2</a>
-    - <a href="#breaking-changes">Breaking Changes</a>
-- <a href="#v0-7-1">v0\.7\.1</a>
-    - <a href="#minor-changes">Minor Changes</a>
-    - <a href="#breaking-changes-1">Breaking Changes</a>
-    - <a href="#bugfixes">Bugfixes</a>
-- <a href="#v0-7-0">v0\.7\.0</a>
+- <a href="#v0-8-0">v0\.8\.0</a>
     - <a href="#release-summary">Release Summary</a>
+    - <a href="#minor-changes">Minor Changes</a>
+    - <a href="#breaking-changes">Breaking Changes</a>
+    - <a href="#bugfixes">Bugfixes</a>
+- <a href="#v0-7-2">v0\.7\.2</a>
+    - <a href="#breaking-changes-1">Breaking Changes</a>
+- <a href="#v0-7-1">v0\.7\.1</a>
     - <a href="#minor-changes-1">Minor Changes</a>
     - <a href="#breaking-changes-2">Breaking Changes</a>
-    - <a href="#security-fixes">Security Fixes</a>
-- <a href="#v0-6-0">v0\.6\.0</a>
+    - <a href="#bugfixes-1">Bugfixes</a>
+- <a href="#v0-7-0">v0\.7\.0</a>
     - <a href="#release-summary-1">Release Summary</a>
     - <a href="#minor-changes-2">Minor Changes</a>
-- <a href="#v0-5-1">v0\.5\.1</a>
-    - <a href="#minor-changes-3">Minor Changes</a>
-    - <a href="#bugfixes-1">Bugfixes</a>
-- <a href="#v0-5-0">v0\.5\.0</a>
-    - <a href="#release-summary-2">Release Summary</a>
-    - <a href="#minor-changes-4">Minor Changes</a>
     - <a href="#breaking-changes-3">Breaking Changes</a>
-    - <a href="#deprecated-features">Deprecated Features</a>
-- <a href="#v0-4-0">v0\.4\.0</a>
+    - <a href="#security-fixes">Security Fixes</a>
+- <a href="#v0-6-0">v0\.6\.0</a>
+    - <a href="#release-summary-2">Release Summary</a>
+    - <a href="#minor-changes-3">Minor Changes</a>
+- <a href="#v0-5-1">v0\.5\.1</a>
+    - <a href="#minor-changes-4">Minor Changes</a>
+    - <a href="#bugfixes-2">Bugfixes</a>
+- <a href="#v0-5-0">v0\.5\.0</a>
     - <a href="#release-summary-3">Release Summary</a>
     - <a href="#minor-changes-5">Minor Changes</a>
-    - <a href="#bugfixes-2">Bugfixes</a>
-- <a href="#v0-3-1">v0\.3\.1</a>
-    - <a href="#minor-changes-6">Minor Changes</a>
-- <a href="#v0-3-0">v0\.3\.0</a>
+    - <a href="#breaking-changes-4">Breaking Changes</a>
+    - <a href="#deprecated-features">Deprecated Features</a>
+- <a href="#v0-4-0">v0\.4\.0</a>
     - <a href="#release-summary-4">Release Summary</a>
-    - <a href="#minor-changes-7">Minor Changes</a>
+    - <a href="#minor-changes-6">Minor Changes</a>
     - <a href="#bugfixes-3">Bugfixes</a>
+- <a href="#v0-3-1">v0\.3\.1</a>
+    - <a href="#minor-changes-7">Minor Changes</a>
+- <a href="#v0-3-0">v0\.3\.0</a>
+    - <a href="#release-summary-5">Release Summary</a>
+    - <a href="#minor-changes-8">Minor Changes</a>
+    - <a href="#bugfixes-4">Bugfixes</a>
     - <a href="#new-plugins">New Plugins</a>
         - <a href="#callback">Callback</a>
 - <a href="#v0-2-2">v0\.2\.2</a>
-    - <a href="#minor-changes-8">Minor Changes</a>
-    - <a href="#bugfixes-4">Bugfixes</a>
-- <a href="#v0-2-1">v0\.2\.1</a>
     - <a href="#minor-changes-9">Minor Changes</a>
-- <a href="#v0-2-0">v0\.2\.0</a>
-    - <a href="#release-summary-5">Release Summary</a>
-    - <a href="#minor-changes-10">Minor Changes</a>
     - <a href="#bugfixes-5">Bugfixes</a>
-- <a href="#v0-1-1">v0\.1\.1</a>
+- <a href="#v0-2-1">v0\.2\.1</a>
+    - <a href="#minor-changes-10">Minor Changes</a>
+- <a href="#v0-2-0">v0\.2\.0</a>
+    - <a href="#release-summary-6">Release Summary</a>
     - <a href="#minor-changes-11">Minor Changes</a>
     - <a href="#bugfixes-6">Bugfixes</a>
-- <a href="#v0-1-0">v0\.1\.0</a>
-    - <a href="#release-summary-6">Release Summary</a>
-    - <a href="#major-changes">Major Changes</a>
+- <a href="#v0-1-1">v0\.1\.1</a>
     - <a href="#minor-changes-12">Minor Changes</a>
+    - <a href="#bugfixes-7">Bugfixes</a>
+- <a href="#v0-1-0">v0\.1\.0</a>
+    - <a href="#release-summary-7">Release Summary</a>
+    - <a href="#major-changes">Major Changes</a>
+    - <a href="#minor-changes-13">Minor Changes</a>
+
+<a id="v0-8-0"></a>
+## v0\.8\.0
+
+<a id="release-summary"></a>
+### Release Summary
+
+Added the contacts role and st\-cli setup\, Drive updated to v1\,
+added oneoff \-\-image and oneoff \-\-timeout parameters on st\-cli\,
+multiple upgrades\, and multiple fixes\.
+
+<a id="minor-changes"></a>
+### Minor Changes
+
+* Update clamav/clamav Docker tag to v1\.5\.5
+* Update dependency certifi to \>\=2026\.11\.20
+* Update dependency molecule to v26\.11\.1
+* Update dependency restic/restic to v0\.20\.0
+* Update dependency suitenumerique/conversations to v0\.0\.29
+* Update dependency suitenumerique/drive to v1\.1\.1
+* Update dependency suitenumerique/meet to v1\.37\.0
+* Update dependency suitenumerique/transfers to v0\.5\.3
+* Update dependency typer to v0\.29\.3
+* Update docker\.io/clamav/clamav Docker tag to v1\.5\.5
+* Update docker\.io/collabora/code Docker tag to v26\.04\.6\.1\.1
+* Update docker\.io/rspamd/rspamd Docker tag to v4\.3\.1
+* Update docker/login\-action digest to 8aa5831
+* cli\: add <code>contacts</code> app support to bootstrap\: no S3 or SMTP prompts\, a generated <code>SALT\_KEY</code>\, <code>DRAMATIQ\_BROKER\_URL</code> and <code>DRAMATIQ\_RESULT\_BACKEND\_URL</code> derived from <code>REDIS\_URL</code>\, and the frontend env with <code>CONTACTS\_FRONTEND\_BACKEND\_SERVER</code>\.
+* contacts\: add a <code>contacts</code> role that deploys the Contacts application \(suitenumerique/contacts\) as a frontend \(Caddy\) \+ backend core with a Dramatiq workers sub\-app on the rootless podman base\. The images default to the upstream <code>main</code> tag\, because Contacts has no release yet\.
+* docs\: add a <code>file\-scanner\.config\.alloy\.j2</code> monitoring example that scrapes the API and worker metrics endpoints on each host\, with <code>vault\_prometheus\_api\_key</code> as the bearer token\, and ships the <code>file\-scanner</code> user\'s journal to Loki\.
+* drive \- the Caddy media proxy now sets <code>Content\-Security\-Policy\: default\-src \'none\'\; sandbox</code> and <code>X\-Content\-Type\-Options\: nosniff</code> on the media responses\. It also relays the <code>Content\-Disposition</code> of the media\-auth response on <code>/media/preview/</code>\. Drive 1\.0\.1 expects these headers\.
+* file\_scanner\: bump exav to 0\.0\.3 and size it from the host\. <code>EXAV\_WORKERS</code> defaults to the application worker\'s concurrency \(<code>st\_file\_scanner\_exav\_workers</code>\) instead of one per CPU core\, and exav spills to a host directory\, <code>exav\_spill/</code> under the application directory\, instead of the container layer\. <code>EXAV\_LISTEN\_HEALTH</code> gives the image\'s <code>/exav \-\-ping</code> a listener of its own\, so busy scan workers no longer make the container unhealthy\.
+* file\_scanner\: bump file\-scanner to 0\.6\.0\. <code>st\_file\_scanner\_worker\_scan\_time\_limit</code> \(default 600\) sets the worker\'s <code>WORKER\_SCAN\_TIME\_LIMIT</code>\, the wall\-clock limit on one scan job\, download included\. A job past it is reported as a <code>scan\_time\_limit</code> error instead of being retried twice and dropped with no verdict\.
+* file\_scanner\: clamav can be turned off to scan with exav alone\. <code>st\_file\_scanner\_clamav\_enabled</code> \(default <code>true</code>\) joins <code>st\_file\_scanner\_exav\_enabled</code>\, and at least one must be enabled\. The role now wires the application to the engines it deploys\: <code>CLAMAV\_HOSTS</code>\, <code>EXAV\_HOSTS</code> and <code>DEFAULT\_SCANNERS</code> are set in the compose <code>environment</code> of the API and the worker\, <code>DEFAULT\_SCANNERS</code> naming every enabled engine unless <code>st\_file\_scanner\_default\_scanners</code> overrides it\. The API and the worker wait for every enabled engine to be healthy\.
+* file\_scanner\: the default scan limits fit the job budget\. <code>EXAV\_MAX\_SCAN\_SECS</code> and clamd\'s <code>MaxScanTime</code> go from 900 s to 270 s\, below the 300 s socket timeout\, so a long scan comes back partial\. The docs give the budget and how to raise it for larger files\, with <code>EXAV\_TIMEOUT</code> for exav\.
+* st\-cli \- <code>st\-cli bootstrap transfers</code> writes <code>TRANSFERS\_FRONTEND\_DRIVE\_ORIGIN</code> in the frontend env\, derived from <code>DRIVE\_BASE\_URL</code>\, so the frontend Caddy CSP allows the Drive origin in <code>connect\-src</code>\. The transfers images released before the upstream <code>fix/drive\-csp\-origin</code> fix ignore it\, see the \"Drive integration\" section of <code>docs/07\-transfers/01\-transfers\.md</code>\.
+* st\-cli\: the file\-scanner env blob no longer carries <code>CLAMAV\_HOSTS</code>\, which the role now sets itself\.
+
+<a id="breaking-changes"></a>
+### Breaking Changes
+
+* drive \- drive 1\.1\.1 changes the backend env\. <code>RESTRICT\_UPLOAD\_FILE\_TYPE</code> takes <code>allowlist</code>\, <code>denylist</code> or <code>off</code> instead of <code>True</code> or <code>False</code>\. <code>DJANGO\_FILE\_MIMETYPE\_ALLOWED</code> becomes <code>FILE\_MIMETYPE\_ALLOWED</code>\. <code>DJANGO\_EMAIL\_APP\_NAME</code> sets the product name in the emails and defaults to <code>Drive</code>\. The French emails used <code>Fichiers</code> before\. Drive also removes the <code>drive\_storage\_used\_bytes</code> metric and the item counts of the business metrics\. Update the overrides in <code>st\_drive\_backend\_env</code>\, the dashboards and the alerts\, see the \"Upgrading to drive v1\" section of <code>docs/01\-drive/01\-drive\.md</code>\.
+* file\_scanner\: a <code>DEFAULT\_SCANNERS</code>\, <code>CLAMAV\_HOSTS</code> or <code>EXAV\_HOSTS</code> line in <code>st\_file\_scanner\_env</code> is now overridden by the role\. With exav enabled\, <code>DEFAULT\_SCANNERS</code> names it by default\: set <code>st\_file\_scanner\_default\_scanners</code> to keep exav deployed but unused\.
+* file\_scanner\: exav needs <code>st\_file\_scanner\_exav\_db\_url</code>\. An <code>EXAV\_DB\_URL</code> line in <code>st\_file\_scanner\_exav\_env</code> is overridden by it\, and the deploy fails while it is empty\. Move the URL to the new variable\. exav 0\.0\.3 reads database format 5 only\: rebuild the <code>\.exavdb</code> with exav 0\.0\.3 before deploying\.
+* file\_scanner\: exav no longer compiles clamav\'s signatures\. The <code>clamav\_data</code> volume is no longer mounted into exav\, so <code>EXAV\_SIG\_DIR\=/var/lib/clamav</code> stops working\; use a prebuilt database\.
+
+<a id="bugfixes"></a>
+### Bugfixes
+
+* podman \- a deployment now fails when the application unit is not <code>active</code> at the end\, and restarts a unit that is not <code>active</code> even when nothing changed\. A replay after a failed restart reported success while the unit was still in a start loop\.
+* podman \- the application start no longer reports a container as ready while its health is unknown\. A container with a healthcheck now has to be <code>healthy</code>\, even when podman cannot read its healthcheck log\.
+* podman \- the application start no longer waits for one\-off containers created by <code>podman\-compose run</code> \(an <code>st\-cli oneoff</code> shell\, a migration\)\. A one\-off that still runs during a restart blocked the unit in a start loop until it exited\. It now keeps running on the old image\, and the restart reuses the pod\.
+* podman \- the application start script now times out before systemd\, including while <code>podman\-compose up</code> waits for a <code>depends\_on</code> condition\, and logs the name\, state and health of each container that is not ready\.
+* podman \- the application unit restarts after a start that times out\, unless <code>st\_podman\_application\_restart\_policy</code> is <code>no</code>\, and stops restarting after <code>st\_podman\_application\_start\_limit\_burst</code> starts \(4 by default\, <code>0</code> disables the limit\) and stays <code>failed</code>\. A deployment resets this limit before it restarts the unit\.
+* podman \- the image pull at each start no longer counts in <code>st\_podman\_application\_timeout</code>\. It has its own limit\, <code>st\_podman\_application\_pull\_timeout</code> \(600 seconds by default\)\. A pull longer than the start timeout killed the unit before its containers were started\.
+* st\-cli \- <code>st\-cli bootstrap transfers</code> adds <code>https\://</code> to a <code>DRIVE\_BASE\_URL</code> without a scheme\. Without the scheme\, the Drive file picker popup opened on a URL relative to transfers and the backend rejected Drive imports\. Run <code>st\-cli upgrade</code> to fix an already\-bootstrapped unit\.
+* st\-cli \- a rebootstrap of an app with dedicated worker hosts no longer adds the worker hosts to the default core host list\. The core prompt now reads only the core group of the <code>hosts</code> file\. Before\, an accepted default added each worker host to the core group\, for example <code>transfers3 ansible\_host\=\<worker host\></code>\.
 
 <a id="v0-7-2"></a>
 ## v0\.7\.2
 
-<a id="breaking-changes"></a>
+<a id="breaking-changes-1"></a>
 ### Breaking Changes
 
 * st\-cli \- the repository moved to <code>github\.com/suiteterritoriale/ansible</code> and the image moved to <code>ghcr\.io/suiteterritoriale/st\-cli</code>\. <code>ghcr\.io/suitenumerique/st\-cli</code> gets no new releases after <code>0\.7\.0</code>\. If you run st\-cli from the container image\, replace <code>ghcr\.io/suitenumerique/st\-cli</code> with <code>ghcr\.io/suiteterritoriale/st\-cli</code> in your <code>st\-cli</code> shell alias\, then pull the new image\.
@@ -64,7 +126,7 @@
 <a id="v0-7-1"></a>
 ## v0\.7\.1
 
-<a id="minor-changes"></a>
+<a id="minor-changes-1"></a>
 ### Minor Changes
 
 * cli \- bump ansible\-core to <code>2\.22\.0</code> in the <code>ansible</code> and <code>full</code> extras\. The <code>st\-cli</code> image now deploys with ansible\-core <code>2\.22</code>\. <code>st\-cli</code> now reads a vault file with <code>ansible\-vault decrypt \-\-output \-</code>\, because <code>ansible\-vault view</code> of ansible\-core <code>2\.22</code> replaces the vault password with <code>\$REDACTED\$</code> in its output\.
@@ -86,13 +148,13 @@
 * projects \- bump projects to <code>1\.27\.13</code>\. For an attachment that is not an image or a PDF\, the browser now saves the file and does not show it\.
 * transfers \- add <code>st\_transfers\_frontend\_tag</code> and <code>st\_transfers\_backend\_tag</code>\, which default to <code>st\_transfers\_tag</code>\, to deploy a rebuild of one image\. The workers unit uses the backend tag\.
 
-<a id="breaking-changes-1"></a>
+<a id="breaking-changes-2"></a>
 ### Breaking Changes
 
 * cli \- <code>st\-cli</code> now requires Python 3\.13 or later\, because ansible\-core <code>2\.22\.0</code> does not support Python 3\.12\.
 * file\_scanner \- file\-scanner 0\.5\.0 replaces the <code>filescanner\_signature\_version</code> and <code>filescanner\_signature\_outdated</code> metrics with <code>filescanner\_clamav\_db\_version</code>\, <code>filescanner\_clamav\_db\_timestamp\_seconds</code> and <code>filescanner\_clamav\_up</code>\, labelled by <code>daemon</code>\, and drops the <code>api\_client</code> label from <code>filescanner\_scan\_duration\_seconds</code>\. Update the dashboards and alerts that use them\, see the \"Upgrading from file\-scanner 0\.4\" section of <code>docs/08\-file\-scanner/01\-file\-scanner\.md</code>\.
 
-<a id="bugfixes"></a>
+<a id="bugfixes-1"></a>
 ### Bugfixes
 
 * drive\, conversations\, messages \- the workers compose templates no longer glue <code>healthcheck\:</code> to the end of the <code>command\:</code> line\, which made the compose file invalid YAML\. Jinja <code>trim\_blocks</code> ate the newline after the <code>st\_\<app\>\_workers\_beat\_enabled</code> condition\.
@@ -100,14 +162,14 @@
 <a id="v0-7-0"></a>
 ## v0\.7\.0
 
-<a id="release-summary"></a>
+<a id="release-summary-1"></a>
 ### Release Summary
 
 Allow user to deploy secrets as files on supported apps\. Adds the
 <em class="title-reference">st\_\<app\>\_workers\_beat\_enabled</em> on related roles to run beat on one celery host\.
 Meet 1\.36\.0\, Drive 0\.25\.3\, Collabora 26\.04\.5\.2\.1\, and multiple minor upgrades\.
 
-<a id="minor-changes-1"></a>
+<a id="minor-changes-2"></a>
 ### Minor Changes
 
 * Update aar\-doc to v2\.4\.0
@@ -128,7 +190,7 @@ Meet 1\.36\.0\, Drive 0\.25\.3\, Collabora 26\.04\.5\.2\.1\, and multiple minor 
 * podman role \- add the <em class="title-reference">content</em> key to the items of <em class="title-reference">st\_podman\_application\_files</em>\. It writes an inline string instead of a <em class="title-reference">src</em> template\.
 * podman role \- add the <em class="title-reference">no\_log</em> key to the items of <em class="title-reference">st\_podman\_application\_files</em>\. It hides the value from the task output and the diff\.
 
-<a id="breaking-changes-2"></a>
+<a id="breaking-changes-3"></a>
 ### Breaking Changes
 
 * docs\, drive\, meet and messages roles \- the role now manages <em class="title-reference">\<app dir\>/secrets</em> and deletes it when the secret file list is empty\. If you used a custom <em class="title-reference">secrets</em> directory\, move it to the new <em class="title-reference">\*\_secret\_files</em> variables\.
@@ -142,7 +204,7 @@ Meet 1\.36\.0\, Drive 0\.25\.3\, Collabora 26\.04\.5\.2\.1\, and multiple minor 
 <a id="v0-6-0"></a>
 ## v0\.6\.0
 
-<a id="release-summary-1"></a>
+<a id="release-summary-2"></a>
 ### Release Summary
 
 Adds the Conversations application\, deployable end to end with st\-cli\.
@@ -153,7 +215,7 @@ healthcheck and pins file\-scanner 0\.4\.0\. The messages mpa app can run exav
 instead of clamav behind rspamd\, and deploys the rspamd bayes classifier
 config\. Bumps clamav 1\.5\.4 and rspamd 4\.2\.2\.
 
-<a id="minor-changes-2"></a>
+<a id="minor-changes-3"></a>
 ### Minor Changes
 
 * Update clamav/clamav Docker tag to v1\.5\.4
@@ -169,7 +231,7 @@ config\. Bumps clamav 1\.5\.4 and rspamd 4\.2\.2\.
 <a id="v0-5-1"></a>
 ## v0\.5\.1
 
-<a id="minor-changes-3"></a>
+<a id="minor-changes-4"></a>
 ### Minor Changes
 
 * Update dependency molecule to v26\.10\.0
@@ -177,7 +239,7 @@ config\. Bumps clamav 1\.5\.4 and rspamd 4\.2\.2\.
 * Update docker\.io/caddy Docker tag to v2\.11\.7
 * Update ghcr\.io/google/cadvisor Docker tag to v0\.60\.6
 
-<a id="bugfixes-1"></a>
+<a id="bugfixes-2"></a>
 ### Bugfixes
 
 * st\-cli \- read\_inventory normalises the section header of the hosts file\. A legacy socks\-proxy group written before 0\.5\.0 now matches the group socks\_proxy\, so the unit targets its hosts again\. An upgrade flag replays messages/\<env\>/socks\-proxy and rewrites the hosts file with the group socks\_proxy and the aliases socks\_proxy\<n\>\.
@@ -185,14 +247,14 @@ config\. Bumps clamav 1\.5\.4 and rspamd 4\.2\.2\.
 <a id="v0-5-0"></a>
 ## v0\.5\.0
 
-<a id="release-summary-2"></a>
+<a id="release-summary-3"></a>
 ### Release Summary
 
 Added file\-scanner and transfers\. Added IP filtering on Keycloak admin path
 and Django Admin paths\. Bump podman compose to 1\.6\.0\. Deprecate messages mta\-in\,
 added messages pymta\.
 
-<a id="minor-changes-4"></a>
+<a id="minor-changes-5"></a>
 ### Minor Changes
 
 * Update dependency ansible\-core to v2\.21\.5
@@ -225,7 +287,7 @@ added messages pymta\.
 * transfers role \- add a <code>transfers</code> role deploying the Transfers application \(suitenumerique/transfers\) \- a Django backend\, a Caddy\-served React frontend and an optional Celery worker \(with the beat scheduler embedded\) \- on the rootless podman base\, with S3\-backed uploads and OIDC login\.
 * transfers\: the worker gets the Celery ping healthcheck as a <code>CMD</code> list\, replacing <code>healthcheck\: disable\: true</code>\. The probe was disabled because podman\-compose 1\.3\.0 wraps even a <code>CMD</code> list in <code>/bin/sh \-c</code>\, which the distroless backend image has no shell for\; 1\.5\.0 and later exec it directly\. The ping is a broadcast on the broker\, so with several hosts on one Redis another host\'s worker can answer for this one\.
 
-<a id="breaking-changes-3"></a>
+<a id="breaking-changes-4"></a>
 ### Breaking Changes
 
 * keycloak\: the default compose template sets <code>PORT</code> instead of <code>KC\_HTTP\_PORT</code>\, because the <code>messages\-keycloak</code> image now runs Caddy in front of Keycloak and Caddy owns the public port\. The role requires image tag 0\.10\.0 or later \(messages PR \#793\)\, and the default tag is now 0\.10\.0\. A custom <code>st\_keycloak\_compose\_template</code> must set <code>PORT</code>\, <code>KC\_HTTP\_PORT</code> and <code>KC\_HTTP\_MANAGEMENT\_PORT</code> too\.
@@ -239,12 +301,12 @@ added messages pymta\.
 <a id="v0-4-0"></a>
 ## v0\.4\.0
 
-<a id="release-summary-3"></a>
+<a id="release-summary-4"></a>
 ### Release Summary
 
 Added cli rebootstrap and improve upgrades\, added an IP filtering setup in front of Django Admins paths\, bump drive\, docs and meet\.
 
-<a id="minor-changes-5"></a>
+<a id="minor-changes-6"></a>
 ### Minor Changes
 
 * Update dependency suitenumerique/docs to v5\.6\.1
@@ -271,7 +333,7 @@ Added cli rebootstrap and improve upgrades\, added an IP filtering setup in fron
 * drive\: a <code>drive\-caddy</code> container now owns <code>st\_drive\_port</code> and proxies the frontend\, the backend and the S3 media routes\, like docs and meet\. <code>st\_drive\_nginx\_template</code> and the <code>st\_drive\_s3\_\*</code> vars are replaced by <code>st\_drive\_caddy\_env</code> \(<code>CADDY\_S3\_\*</code>\)\, <code>st\_drive\_caddy\_image</code> and <code>st\_drive\_caddy\_tag</code>\.
 * drive\: the collabora compose file no longer sets a healthcheck\. The 26\.04\.3 image has no shell\, and podman\-compose 1\.3\.0 wraps every compose test in <code>/bin/sh \-c</code>\. Podman applies the <code>HEALTHCHECK</code> of the image \(<code>coolwsd \-\-probe</code>\) instead\. A custom <code>st\_drive\_collabora\_compose\_template</code> must drop its <code>healthcheck</code> block too\.
 
-<a id="bugfixes-2"></a>
+<a id="bugfixes-3"></a>
 ### Bugfixes
 
 * cli\: <code>st\-cli reset \-H \<alias\></code> redeploys only the selected host\. It redeployed the component on every host\.
@@ -280,7 +342,7 @@ Added cli rebootstrap and improve upgrades\, added an IP filtering setup in fron
 <a id="v0-3-1"></a>
 ## v0\.3\.1
 
-<a id="minor-changes-6"></a>
+<a id="minor-changes-7"></a>
 ### Minor Changes
 
 * Update dependency suitenumerique/docs to v5\.5\.0
@@ -292,7 +354,7 @@ Added cli rebootstrap and improve upgrades\, added an IP filtering setup in fron
 <a id="v0-3-0"></a>
 ## v0\.3\.0
 
-<a id="release-summary-4"></a>
+<a id="release-summary-5"></a>
 ### Release Summary
 
 Adds two new applications\: Docs \(impress\, with workers and yprovider
@@ -300,7 +362,7 @@ sub\-apps\) and Projects \(a Planka fork\)\, both deployable end to end with
 st\-cli\. The bootstrap \"Requirements\" checklist is now app\-aware\, and
 several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\.
 
-<a id="minor-changes-7"></a>
+<a id="minor-changes-8"></a>
 ### Minor Changes
 
 * 1. added docs app support to st\-cli
@@ -314,7 +376,7 @@ several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\
 * Update docker\.io/livekit/egress Docker tag to v1\.14\.1
 * Update docker\.io/livekit/livekit\-server Docker tag to v1\.13\.5
 
-<a id="bugfixes-3"></a>
+<a id="bugfixes-4"></a>
 ### Bugfixes
 
 * \(st\-cli\) the <code>vars\.yml</code> header no longer claims secrets are stored in an encrypted <code>vault\.yml</code> when the hashi\_vault \(OpenBao\) backend is in use\, where no <code>vault\.yml</code> is written and secrets are referenced by lookup\.
@@ -330,7 +392,7 @@ several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\
 <a id="v0-2-2"></a>
 ## v0\.2\.2
 
-<a id="minor-changes-8"></a>
+<a id="minor-changes-9"></a>
 ### Minor Changes
 
 * Update docker\.io/clamav/clamav Docker tag to v1\.5\.4
@@ -341,7 +403,7 @@ several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\
 * cli\: the behind\-upstream warning on other commands now branches on pipx — without pipx it names the exact <code>docker pull ghcr\.io/suitenumerique/st\-cli\:latest</code> command to run before <code>st\-cli upgrade</code>
 * plugins\: the compact callback now prints the <code>msg</code> of a <code>debug</code> task in a green box in place of the ok line and the JSON dump
 
-<a id="bugfixes-4"></a>
+<a id="bugfixes-5"></a>
 ### Bugfixes
 
 * cli\: only push latest on new tags to follow the st\-cli collection tags
@@ -350,7 +412,7 @@ several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\
 <a id="v0-2-1"></a>
 ## v0\.2\.1
 
-<a id="minor-changes-9"></a>
+<a id="minor-changes-10"></a>
 ### Minor Changes
 
 * callback\: added the suitenumerique\.st\.compact stdout callback\, one line per task and host\, a live progress line on a TTY\, diffs for changed tasks\, and full default\-style error output
@@ -360,13 +422,13 @@ several dependencies were bumped \(meet 1\.27\.0\, messages 0\.9\.0\, LiveKit\)\
 <a id="v0-2-0"></a>
 ## v0\.2\.0
 
-<a id="release-summary-5"></a>
+<a id="release-summary-6"></a>
 ### Release Summary
 
 Adds support for meet recordings\, fix openbao markers on st\-cli bootstrap
 and multiple versions upgrades\.
 
-<a id="minor-changes-10"></a>
+<a id="minor-changes-11"></a>
 ### Minor Changes
 
 * Update actions/checkout digest to 3d3c42e
@@ -379,7 +441,7 @@ and multiple versions upgrades\.
 * meet\: added custom logo handling
 * meet\: separated egress component and added recording feature to bootstrap
 
-<a id="bugfixes-5"></a>
+<a id="bugfixes-6"></a>
 ### Bugfixes
 
 * cli\: allow \@openbao markers on non\-secret fields
@@ -387,7 +449,7 @@ and multiple versions upgrades\.
 <a id="v0-1-1"></a>
 ## v0\.1\.1
 
-<a id="minor-changes-11"></a>
+<a id="minor-changes-12"></a>
 ### Minor Changes
 
 * Added Renovate configuration \(<code>renovate\.json5</code>\) and renovate Makefile target
@@ -400,7 +462,7 @@ and multiple versions upgrades\.
 * Update docker/setup\-buildx\-action action to v4
 * Update docker/setup\-qemu\-action action to v4
 
-<a id="bugfixes-6"></a>
+<a id="bugfixes-7"></a>
 ### Bugfixes
 
 * Fixed restic install task for upgrade workflow
@@ -408,7 +470,7 @@ and multiple versions upgrades\.
 <a id="v0-1-0"></a>
 ## v0\.1\.0
 
-<a id="release-summary-6"></a>
+<a id="release-summary-7"></a>
 ### Release Summary
 
 Added st\-cli to manage LST environments bootstraps and deployments\, refactored roles to make single\-host deployments easier\, started the CHANGELOG dance\.
@@ -419,7 +481,7 @@ Added st\-cli to manage LST environments bootstraps and deployments\, refactored
 * cli\: added st\-cli \#27
 * roles\: refactor every uid\, gid and ports to allow single\-host deployments \#26
 
-<a id="minor-changes-12"></a>
+<a id="minor-changes-13"></a>
 ### Minor Changes
 
 * changelog\: added antsibull\-changelog config\, Makefile targets and CI job \#13
