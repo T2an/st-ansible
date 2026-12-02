@@ -829,3 +829,51 @@ releases:
     - st-cli-rebootstrap-worker-hosts.yml
     - transfers-drive-origin.yml
     release_date: '2026-12-02'
+  0.8.1:
+    changes:
+      breaking_changes:
+      - 'conversations: the migrations of conversations 0.0.30 and 0.0.31 remove the
+        ``ui_messages`` column of the conversations. They also change the ASCII letters
+        of the stored user emails to lowercase and remove the spaces around them.
+        A backward migration does not restore the data, and the 0.0.29 backend does
+        not start on the migrated database. Make a database backup before the deploy.
+        A rollback to 0.0.29 needs this backup.'
+      - 'meet: meet 1.38.0 refuses the login of a new OIDC ``sub`` whose email already
+        belongs to another user, unless ``OIDC_FALLBACK_TO_EMAIL_FOR_IDENTIFICATION``
+        is on. Set ``OIDC_ALLOW_DUPLICATE_EMAILS=True`` in ``st_meet_backend_env``
+        to permit it. Do not set the two variables to ``True`` together, because the
+        backend then stops at startup. The migrations normalize the stored user emails:
+        ASCII letters become lowercase, spaces go, and a blank email becomes NULL.
+        Room tokens now come from ``POST /api/v1.0/rooms/{id}/join/``, which needs
+        a CSRF token for session callers. Update API clients that read the ``livekit``
+        block of the ``GET`` response. An unregistered room with a UUID as name now
+        returns 404.'
+      - 'messages: exav 0.0.3 reads database format 5 only. If ``st_messages_mpa_antivirus_engine``
+        is ``exav``, rebuild the ``.exavdb`` file of ``st_messages_mpa_exav_db_url``
+        with exav 0.0.3 before the deploy. exav 0.0.3 also stops at startup if ``st_messages_mpa_exav_env``
+        sets one of the seven removed ``EXAV_ICAP_*`` variables. Remove these lines.'
+      bugfixes:
+      - 'conversations: mount the ``st_conversations_llm_configuration_src`` catalog
+        in the worker container too. The worker reads the same catalog as the backend.'
+      minor_changes:
+      - Update dependency ansible-core to v2.22.1
+      - Update dependency cryptography to v51
+      - Update dependency molecule to v26.12.0
+      - Update dependency suitenumerique/conversations to v0.0.31
+      - Update dependency suitenumerique/meet to v1.39.0
+      - Update docker.io/collabora/code Docker tag to v26.04.6.2.1
+      - Update docker.io/valkey/valkey Docker tag to v9.2.1
+      - Update ghcr.io/google/cadvisor Docker tag to v0.61.1
+      - Update ghcr.io/sylvinus/exav Docker tag to v0.0.3
+    fragments:
+    - conversations-workers-llm-catalog.yml
+    - renovate-pr-148.yml
+    - renovate-pr-150.yml
+    - renovate-pr-158.yml
+    - renovate-pr-160.yml
+    - renovate-pr-164.yml
+    - renovate-pr-168.yml
+    - renovate-pr-171.yml
+    - renovate-pr-172.yml
+    - renovate-pr-173.yml
+    release_date: '2026-12-03'

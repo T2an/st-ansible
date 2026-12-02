@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: suitenumerique.st.contacts
-Version: 0.8.0
+Version: 0.8.1
 This role deploys the Contacts application from La Suite Territoriale on a rootless podman base on Debian systems.
 
 Tags: suiteterritoriale, system
