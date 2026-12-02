@@ -55,6 +55,9 @@ Committed by the operator, per `(app, env, component)`:
   `-H/--host` is the inventory alias. They never block on versions. `reset`
   tears down the unit over ssh, then redeploys it through `generate`,
   `runner.galaxy_install` and `runner.play`, limited to the selected host.
+  `oneoff --image` passes a compose override on file descriptor 3, as a second
+  `-f` after `compose.yaml`. `sudo -i` does not escape `$`, so `_as_user`
+  base64-encodes a command that contains `$`.
 - **generate-keypairs** (`cmd/generate_keypairs.py`, file-scanner only): local
   Ed25519 keygen plus a wiring summary, writing nothing anywhere. Default mode
   mints caller keypairs (issuer-name loop) and prints the `JWT_ISSUER_KEYS`

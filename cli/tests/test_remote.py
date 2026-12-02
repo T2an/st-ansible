@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import shlex
 import subprocess
 import threading
@@ -73,11 +75,74 @@ def test_oneoff_entrypoint_override(repo, monkeypatch):
     )
 
     remote.oneoff("drive", "prod", "drive", service="collabora", entrypoint="sh")
-    assert "podman-compose run --rm --entrypoint sh collabora sh" in captured["cmd"]
+    assert captured["cmd"].endswith(
+        "podman-compose run --rm --entrypoint sh collabora'"
+    )
+
+    remote.oneoff(
+        "drive", "prod", "drive", service="collabora", entrypoint="sh", cmd=["-c", "id"]
+    )
+    assert "podman-compose run --rm --entrypoint sh collabora -c id" in captured["cmd"]
 
     remote.oneoff("drive", "prod", "drive", service="backend")
     assert "podman-compose run --rm backend sh" in captured["cmd"]
     assert "--entrypoint" not in captured["cmd"]
+
+
+def test_oneoff_image_override(repo, monkeypatch):
+    """`oneoff(image=...)` adds a temporary compose override that swaps the image."""
+    _drive_core(repo)
+
+    captured: dict = {}
+    monkeypatch.setattr(
+        remote,
+        "_ssh",
+        lambda host, remote_cmd, **kw: captured.update(cmd=remote_cmd) or 0,
+    )
+    image = "docker.io/alpine/psql:17.5"
+    override = shlex.quote(json.dumps({"services": {"backend": {"image": image}}}))
+
+    remote.oneoff("drive", "prod", "drive", image=image)
+    cmd = shlex.split(captured["cmd"])[-1]
+    assert "podman-compose config --services | grep -qxF -e backend || {" in cmd
+    assert (
+        "podman-compose -f compose.yaml -f /dev/fd/3 run --rm backend sh "
+        f"3<<< {override}"
+    ) in cmd
+    # `sudo -i` does not escape `$`, so the login shell expands it too early.
+    assert "$" not in cmd
+
+    remote.oneoff("drive", "prod", "drive", image=image, entrypoint="sh")
+    assert (
+        "-f /dev/fd/3 run --rm --entrypoint sh backend 3<<<"
+        in shlex.split(captured["cmd"])[-1]
+    )
+
+    remote.oneoff("drive", "prod", "drive")
+    assert "3<<<" not in captured["cmd"]
+    assert " -f " not in captured["cmd"]
+
+
+def test_oneoff_keeps_dollar_for_the_container(repo, monkeypatch):
+    """A `$` in the command reaches the remote shell encoded, out of reach of `sudo -i`."""
+    _drive_core(repo)
+
+    captured: dict = {}
+    monkeypatch.setattr(
+        remote,
+        "_ssh",
+        lambda host, remote_cmd, **kw: captured.update(cmd=remote_cmd) or 0,
+    )
+
+    remote.oneoff("drive", "prod", "drive", cmd=["sh", "-c", "echo $DB_HOST"])
+    wrapper = shlex.split(captured["cmd"])[-1]
+    assert "DB_HOST" not in wrapper
+    encoded = wrapper.removeprefix('eval "$(echo ').removesuffix(' | base64 -d)"')
+    assert (
+        base64.b64decode(encoded)
+        .decode()
+        .endswith("podman-compose run --rm backend sh -c 'echo $DB_HOST'")
+    )
 
 
 # --------------------------------------------------------------------------- ssh user

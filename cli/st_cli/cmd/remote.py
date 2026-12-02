@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import shlex
 import subprocess
 import sys
@@ -34,6 +36,10 @@ def _as_user(user: str, inner: str) -> str:
     `sudo -iu` sources ~/.bash_profile so XDG_RUNTIME_DIR and DOCKER_HOST are set.
     `inner` is already quoted; quote it again to survive the remote shell and sudo.
     """
+    if "$" in inner:
+        # `sudo -i` does not escape `$`, so the login shell expands it too early.
+        encoded = base64.b64encode(inner.encode()).decode()
+        inner = f'eval "$(echo {encoded} | base64 -d)"'
     return f"sudo -iu {shlex.quote(user)} bash -lc {shlex.quote(inner)}"
 
 
@@ -310,22 +316,41 @@ def oneoff(
     service: str = "backend",
     cmd: list[str] | None = None,
     entrypoint: str | None = None,
+    image: str | None = None,
 ) -> int:
     """Open an interactive one-off container shell, or run ``cmd``, for a unit.
 
     ``entrypoint`` overrides the image entrypoint, for a container whose default
-    entrypoint starts a server.
+    entrypoint starts a server. ``image`` replaces the service image and keeps the
+    service environment.
     """
     t = resolve_target(app, env, component, host=host, pick=True)
-    run_cmd = " ".join(shlex.quote(c) for c in cmd) if cmd else "sh"
     opts = "--rm"
     if entrypoint:  # --entrypoint must precede the service name
         opts += f" --entrypoint {shlex.quote(entrypoint)}"
+    # A default `sh` after an entrypoint override becomes an argument of the entrypoint.
+    default_cmd = [] if entrypoint else ["sh"]
+    run_cmd = "".join(f" {shlex.quote(c)}" for c in cmd or default_cmd)
+    compose = "podman-compose"
+    prefix = override = ""
+    if image:
+        unknown = shlex.quote(f"Service '{service}' is not in compose.yaml.")
+        prefix = (
+            # The override creates a missing service, which then runs with no environment.
+            f"podman-compose config --services | grep -qxF -e {shlex.quote(service)} "
+            f"|| {{ echo {unknown} >&2; exit 1; }} && "
+        )
+        # The first -f file sets the project name and the base of relative paths.
+        compose += " -f compose.yaml -f /dev/fd/3"
+        # `sudo -i` lets the login shell expand `$`, so a shell variable cannot hold a path.
+        image_json = json.dumps({"services": {service: {"image": image}}})
+        override = f" 3<<< {shlex.quote(image_json)}"
     inner = (
-        f"cd {shlex.quote(t.remote_dir)} && "
-        f"podman-compose run {opts} {shlex.quote(service)} {run_cmd}"
+        f"cd {shlex.quote(t.remote_dir)} && {prefix}"
+        f"{compose} run {opts} {shlex.quote(service)}{run_cmd}{override}"
     )
-    ui.info(f"One-off on {t.host}: {service} ({t.remote_dir})")
+    with_image = f" with image {image}" if image else ""
+    ui.info(f"One-off on {t.host}: {service}{with_image} ({t.remote_dir})")
     return _ssh(t.host, _as_user(t.user, inner))
 
 

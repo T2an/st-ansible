@@ -219,6 +219,15 @@ def oneoff(
         "-e",
         help="Override the container entrypoint (e.g. 'sh' for collabora).",
     ),
+    image: str = typer.Option(
+        None,
+        "--image",
+        help=(
+            "Run this image in place of the service image, with the service "
+            "environment (e.g. 'docker.io/alpine/psql:17.5'). "
+            "Use a fully qualified name."
+        ),
+    ),
     cmd: list[str] = typer.Argument(
         None, help="Command to run (default: interactive shell)."
     ),
@@ -235,6 +244,7 @@ def oneoff(
             service=service,
             cmd=cmd or None,
             entrypoint=entrypoint or None,
+            image=image or None,
         )
 
     _run(_do)

@@ -14,6 +14,18 @@ st-cli ps <app> <env>
 
 # Launch a oneoff for further python debugging
 st-cli oneoff <app> <env> -- python manage.py shell
+
+# Launch a oneoff from another image, with the environment, networks and volumes of the service
+# The image has no default, so use a fully qualified name and pin a tag or a digest
+# The image receives the secrets of the service, so use an image you trust
+# Add --entrypoint sh if the image or the service sets an entrypoint that is not a shell (alpine/psql uses psql)
+st-cli oneoff <app> <env> --image docker.io/alpine/psql:17.5 --entrypoint sh
+
+# Open psql with the database variables of the service
+# Use single quotes, so that the container expands the variables, not your local shell
+st-cli oneoff <app> <env> --image docker.io/alpine/psql:17.5 --entrypoint sh -- -c 'PGPASSWORD=$DB_PASSWORD psql -h $DB_HOST -p ${DB_PORT:-5432} -U $DB_USER $DB_NAME'
+# If the service uses DATABASE_URL
+st-cli oneoff <app> <env> --image docker.io/alpine/psql:17.5 --entrypoint sh -- -c 'psql $DATABASE_URL'
 ```
 
 ## Without st-cli
