@@ -53,7 +53,7 @@ See [roles/conversations/REFERENCE.md](../../roles/conversations/REFERENCE.md) f
 |----------|-------------|---------|
 | `st_conversations_enabled` | Enable the conversations app | `false` |
 | `st_conversations_public_host` | Public hostname for the app | **(required)** |
-| `st_conversations_tag` | Docker image tag, the default of the per-image tags | `v0.0.25` |
+| `st_conversations_tag` | Docker image tag, the default of the per-image tags | `v0.0.31` |
 | `st_conversations_frontend_tag` | Docker image tag of the frontend | `{{ st_conversations_tag }}` |
 | `st_conversations_backend_tag` | Docker image tag of the backend and the workers | `{{ st_conversations_tag }}` |
 | `st_conversations_dir` | Application directory | `/opt/conversations/conversations` |
