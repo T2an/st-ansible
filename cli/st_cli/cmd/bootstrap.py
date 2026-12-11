@@ -2742,6 +2742,7 @@ def bootstrap(
     ctx = silent_replay() if action is ReplayAction.SILENT else nullcontext()
     with ctx as silent_stats:
         backend = setup_backend(m, app, env)
+        tree.ensure_gitignore()
         if backend.kind == BACKEND_ANSIBLE_VAULT:
             vault.ensure_vault_password(create=True)
         tree.ensure_common(app, env)

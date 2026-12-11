@@ -575,6 +575,9 @@ def test_bootstrap_keycloak_writes_env_blob_and_vault(repo, monkeypatch):
     m = manifest.load_manifest()
     assert [u.component for u in m.units] == ["keycloak"]
 
+    gitignore = (repo / ".gitignore").read_text().splitlines()
+    assert {".st-cli/", ".vault-pass", "ssh/config.local"} <= set(gitignore)
+
 
 def test_bootstrap_projects_writes_env_blob_and_vault(repo, monkeypatch):
     """`bootstrap projects prod` writes the st_projects_env blob with
