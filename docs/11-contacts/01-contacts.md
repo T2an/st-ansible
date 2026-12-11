@@ -21,9 +21,9 @@ separate systemd user unit. All sub-apps are disabled by default and must be exp
 ## Container Stack
 
 ```text
-contacts-frontend (ghcr.io/suitenumerique/contacts-frontend, Caddy), published on the host
+contacts-frontend (ghcr.io/suiteterritoriale/contacts-frontend, Caddy), published on the host
   ├── /api/*, /carddav, /carddav/*, /.well-known/carddav, /admin/*, /static/*, /__heartbeat__/
-  │     → contacts-backend (ghcr.io/suitenumerique/contacts-backend, gunicorn)
+  │     → contacts-backend (ghcr.io/suiteterritoriale/contacts-backend, gunicorn)
   └── everything else → the SPA, served by the same Caddy
 ```
 

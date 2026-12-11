@@ -15,7 +15,7 @@ below do not run.
 ## Container Stack
 
 ```text
-contacts-worker (ghcr.io/suitenumerique/contacts-backend)
+contacts-worker (ghcr.io/suiteterritoriale/contacts-backend)
   └── python worker.py
 ```
 

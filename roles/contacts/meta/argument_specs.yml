@@ -21,11 +21,11 @@ argument_specs:
       st_contacts_frontend_image:
         type: "str"
         description: "Image repository for the contacts frontend."
-        default: "ghcr.io/suitenumerique/contacts-frontend"
+        default: "ghcr.io/suiteterritoriale/contacts-frontend"
       st_contacts_backend_image:
         type: "str"
         description: "Image repository for the contacts backend and workers."
-        default: "ghcr.io/suitenumerique/contacts-backend"
+        default: "ghcr.io/suiteterritoriale/contacts-backend"
       st_contacts_tag:
         type: "str"
         description: >-

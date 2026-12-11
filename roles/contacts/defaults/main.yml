@@ -5,9 +5,9 @@ st_contacts_uid: 1111
 # GID of the `contacts` group, used for the podman role.
 st_contacts_gid: '{{ st_contacts_uid }}'
 # Image repository for the contacts frontend.
-st_contacts_frontend_image: ghcr.io/suitenumerique/contacts-frontend
+st_contacts_frontend_image: ghcr.io/suiteterritoriale/contacts-frontend
 # Image repository for the contacts backend and workers.
-st_contacts_backend_image: ghcr.io/suitenumerique/contacts-backend
+st_contacts_backend_image: ghcr.io/suiteterritoriale/contacts-backend
 # Tag of the contacts images to deploy. Contacts has no release yet, so the default is the mutable `main` tag. Do not pin `main` by digest: the upstream CI deletes untagged images.
 st_contacts_tag: main
 # Triggers the installation of the contacts application.

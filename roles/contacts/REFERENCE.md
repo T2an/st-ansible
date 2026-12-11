@@ -23,8 +23,8 @@ Installs and configures the Contacts application from La Suite Territoriale on D
 | st_contacts_uid | UID of the `contacts` user, used for the podman role. | int | no | `1111` |
 | st_contacts_gid | GID of the `contacts` group, used for the podman role. | int | no | `{{ st_contacts_uid }}` |
 | st_contacts_registries | Optional private container registries to login the `contacts` user onto. | list of `dict` | no |  |
-| st_contacts_frontend_image | Image repository for the contacts frontend. | str | no | `ghcr.io/suitenumerique/contacts-frontend` |
-| st_contacts_backend_image | Image repository for the contacts backend and workers. | str | no | `ghcr.io/suitenumerique/contacts-backend` |
+| st_contacts_frontend_image | Image repository for the contacts frontend. | str | no | `ghcr.io/suiteterritoriale/contacts-frontend` |
+| st_contacts_backend_image | Image repository for the contacts backend and workers. | str | no | `ghcr.io/suiteterritoriale/contacts-backend` |
 | st_contacts_tag | Tag of the contacts images to deploy. Contacts has no release yet, so the default is the mutable `main` tag. Do not pin `main` by digest: the upstream CI deletes untagged images. | str | no | `main` |
 | st_contacts_enabled | Triggers the installation of the contacts application. | bool | no | `False` |
 | st_contacts_dir | Remote path to the base directory for contacts app. | str | no | `/opt/contacts/contacts` |
