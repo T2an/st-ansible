@@ -1,6 +1,6 @@
 # Contacts Application
 
-The `contacts` role deploys the [Contacts](https://github.com/suitenumerique/contacts)
+The `contacts` role deploys the [Contacts](https://github.com/suiteterritoriale/contacts)
 application from La Suite Territoriale: personal and organization address books, groups, a
 CardDAV server, and an external API that the other apps of the Suite use to suggest people.
 
@@ -115,7 +115,7 @@ access token of their user, also set `OIDC_RESOURCE_SERVER_ENABLED=True`,
 `OIDC_RS_ALLOWED_AUDIENCES`. With `OIDC_RS_CREATE_USER=True`, the first call of a user who
 never logged in to Contacts creates this user. Then the token of the other app must give
 `email` and the organization claim at the userinfo endpoint. See the upstream
-[resource server guide](https://github.com/suitenumerique/contacts/blob/main/docs/resource_server.md).
+[resource server guide](https://github.com/suiteterritoriale/contacts/blob/main/docs/resource_server.md).
 
 ## Frontend Environment
 
