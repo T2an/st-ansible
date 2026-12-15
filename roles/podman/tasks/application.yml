@@ -1,9 +1,13 @@
 ---
 - name: "Clean up {{ st_podman_application_name }} application rollback directory."
   when: st_podman_application_rollback_enabled
-  ansible.builtin.file:
-    path: "{{ st_podman_application_dir }}.rollback"
-    state: absent
+  become: true
+  become_user: "{{ st_podman_user }}"
+  become_method: ansible.builtin.sudo
+  become_flags: "-i"
+  ansible.builtin.command:
+    cmd: 'podman unshare rm -rf "{{ st_podman_application_dir }}.rollback"'
+    removes: "{{ st_podman_application_dir }}.rollback"
 
 - name: "Check if {{ st_podman_application_name }} application directory exists for backup."
   when: st_podman_application_rollback_enabled
@@ -11,11 +15,18 @@
     path: "{{ st_podman_application_dir }}"
   register: app_dir_stat
 
-# INFO: We use `cp` here because the copy module breaks ownership in every case
+# INFO: We use `cp` here because the copy module breaks ownership in every case.
+# The copy and the rollback removals run in `podman unshare`, so that the copy keeps the
+# container_uid owners and the removals can enter the directories that containers create.
+# `podman unshare` refuses root, so the clean-up above and this backup run as the application user.
 - name: "Backup {{ st_podman_application_name }} application directory for potential rollback."
   when: st_podman_application_rollback_enabled and app_dir_stat.stat.exists
+  become: true
+  become_user: "{{ st_podman_user }}"
+  become_method: ansible.builtin.sudo
+  become_flags: "-i"
   ansible.builtin.command:
-    cmd: "cp -a {{ st_podman_application_dir }}/. {{ st_podman_application_dir }}.rollback/"
+    cmd: 'podman unshare cp -a "{{ st_podman_application_dir }}/." "{{ st_podman_application_dir }}.rollback/"'
   changed_when: true
 
 - name: "Deploy {{ st_podman_application_name }} application systemd unit."
@@ -158,9 +169,9 @@
     # INFO: This will only runs if the deploy works.
     - name: "Clean up {{ st_podman_application_name }} application rollback directory."
       when: st_podman_application_rollback_enabled
-      ansible.builtin.file:
-        path: "{{ st_podman_application_dir }}.rollback"
-        state: absent
+      ansible.builtin.command:
+        cmd: 'podman unshare rm -rf "{{ st_podman_application_dir }}.rollback"'
+        removes: "{{ st_podman_application_dir }}.rollback"
 
   rescue:
     - name: "Perform rollback on {{ st_podman_application_name }}."
@@ -168,12 +179,21 @@
       become_user: "{{ st_podman_user }}"
       become_method: ansible.builtin.sudo
       become_flags: "-i"
-      when: st_podman_application_rollback_enabled
+      # INFO: On the first deploy there is no backup to restore.
+      when: st_podman_application_rollback_enabled and app_dir_stat.stat.exists
       block:
+        # INFO: The failed start may have left systemd restarting the unit on its own
+        # (RestartForceExitStatus), on the broken directory. Stop it before replacing the directory.
+        - name: "ROLLBACK | Stop {{ st_podman_application_name }}."
+          ansible.builtin.systemd_service:
+            name: "{{ st_podman_application_name }}"
+            state: stopped
+            scope: user
+
         - name: "ROLLBACK | Remove broken application directory."
-          ansible.builtin.file:
-            path: "{{ st_podman_application_dir }}"
-            state: absent
+          ansible.builtin.command:
+            cmd: 'podman unshare rm -rf "{{ st_podman_application_dir }}"'
+            removes: "{{ st_podman_application_dir }}"
 
         - name: "ROLLBACK | Restore {{ st_podman_application_name }} directory from rollback."
           ansible.builtin.command:
@@ -188,6 +208,8 @@
     - name: "Fail deployment."
       ansible.builtin.fail:
         msg: >-
-          {{ "Deployment failed, rollback performed."
-             if st_podman_application_rollback_enabled
-             else "Deployment failed, no rollback performed as it is disabled." }}
+          {{ "Deployment failed, no rollback performed as it is disabled."
+             if not st_podman_application_rollback_enabled
+             else "Deployment failed, rollback performed."
+             if app_dir_stat.stat.exists
+             else "Deployment failed, no rollback performed as there was no previous deployment." }}

@@ -1,0 +1,13 @@
+bugfixes:
+  - "podman: a rollback now keeps the ``container_uid`` owners. When the deploy ran as the
+    application user, as st-cli does, the backup gave these files to the application user and
+    the containers could no longer read them after a rollback. A directory created by a container
+    in the application directory also made the backup fail when the deploy ran as the application
+    user, and made the rescue stop halfway, with the application directory partly deleted, when
+    the deploy ran as root. The backup and the removals now run in ``podman unshare`` as the
+    application user."
+  - "podman: the rollback stops the unit before it replaces the application directory. systemd
+    could restart the failed unit on its own while the rescue removed the directory, and the
+    application could stay stopped."
+  - "podman: a failed first deploy no longer runs the rollback. There was no backup to restore,
+    so the rescue removed the application directory, then failed and hid the deploy error."

@@ -137,7 +137,8 @@ Application data is stored in **bind-mounted directories** under the application
 When `rollback_enabled` is set to `true` for an application, the podman role:
 
 1. Backs up the current application directory before deployment
-2. If the deployment fails, restores the backup and restarts the service
+2. If the deployment fails, stops the service, restores the backup and restarts the service. A failed first deployment
+   has no backup and is not rolled back
 3. If the deployment succeeds, cleans up the backup
 
 This mimics traditional PaaS deployments and ensures single-host environments aren't bricked after a failed deployment.
