@@ -2316,8 +2316,8 @@ def test_ask_transfers_access_every_proconnect_agent_warns(
 
 
 def test_ask_transfers_access_rejects_a_key_that_breaks_the_literal(monkeypatch):
-    """Ansible fills the key in inside quotes, and python-dotenv expands ${...}
-    and cuts the line at " #": such a key is asked again."""
+    """A key that Ansible, python-dotenv or the quoted literal would change
+    (quote, backslash, ${...}, " #", a pasted line break, {{) is asked again."""
     warns: list[str] = []
     monkeypatch.setattr(bootstrap.ui, "warn", warns.append)
     script_questionary(
@@ -2334,16 +2334,18 @@ def test_ask_transfers_access_rejects_a_key_that_breaks_the_literal(monkeypatch)
             ("password", "DEPLOYCENTER_API_KEY", 'ab"cd'),
             ("password", "DEPLOYCENTER_API_KEY", "dc${TOKEN}"),
             ("password", "DEPLOYCENTER_API_KEY", "ab #cd"),
+            ("password", "DEPLOYCENTER_API_KEY", "dc-key\n"),
+            ("password", "DEPLOYCENTER_API_KEY", "ab{{cd"),
             ("password", "DEPLOYCENTER_API_KEY", "ab\\cd"),
-            ("password", "DEPLOYCENTER_API_KEY", "dc-key"),
+            ("password", "DEPLOYCENTER_API_KEY", "Ab3!xY%9-_~é"),
         ],
     )
     vault_backend = AnsibleVaultBackend()
     bootstrap._ask_transfers_access({}, vault_backend, "transfers")
     assert vault_backend.component_secrets("transfers") == {
-        "vault_deploycenter_api_key": "dc-key"
+        "vault_deploycenter_api_key": "Ab3!xY%9-_~é"
     }
-    assert sum("a backslash, $ or #" in w for w in warns) == 5
+    assert sum("cannot contain spaces" in w for w in warns) == 7
 
 
 def test_ask_transfers_access_deploycenter_proconnect_asks_the_siret_scope(
@@ -2437,11 +2439,14 @@ def test_ask_transfers_access_always_stores_siret(monkeypatch):
     assert answers["OIDC_STORE_CLAIMS"] == "siret,organization"
 
 
-def test_ask_transfers_access_keeps_a_recovered_service_id_expression(monkeypatch):
-    """A service ID written by hand as a Jinja expression is accepted as the
-    default on an interactive replay, and the line stays verbatim."""
+@pytest.mark.parametrize("expr", ["{{ dc_service_id }}", "  {{ dc_service_id }}  "])
+def test_ask_transfers_access_keeps_a_recovered_service_id_expression(
+    monkeypatch, expr
+):
+    """A service ID written by hand as a Jinja expression, spaces included, is
+    accepted as the default on an interactive replay, and the line stays verbatim."""
     raw = (
-        "{'base_url': 'https://dc.example.org/e/', 'service_id': '{{ dc_service_id }}', "
+        f"{{'base_url': 'https://dc.example.org/e/', 'service_id': '{expr}', "
         "'api_key': '{{ vault_deploycenter_api_key }}'}"
     )
     seen = {}
@@ -2462,7 +2467,7 @@ def test_ask_transfers_access_keeps_a_recovered_service_id_expression(monkeypatc
                 bootstrap._TRANSFERS_ACCESS_DEPLOYCENTER,
             ),
             ("text", "DeployCenter entitlements URL", "https://dc.example.org/e/"),
-            ("text", "DeployCenter service ID", "{{ dc_service_id }}"),
+            ("text", "DeployCenter service ID", expr),
         ],
     )
     answers = {
@@ -2470,8 +2475,28 @@ def test_ask_transfers_access_keeps_a_recovered_service_id_expression(monkeypatc
         "ENTITLEMENTS_BACKEND_PARAMETERS": raw,
     }
     bootstrap._ask_transfers_access(answers, AnsibleVaultBackend(), "transfers")
-    assert seen["validate"]("{{ dc_service_id }}") is True
+    assert seen["validate"](expr) is True
+    assert seen["validate"]("1" * 5000) == "Enter a number."
+    assert seen["validate"]("1234567890") is True
+    assert seen["validate"]("") == "Enter a number."
     assert seen["validate"]("{{ other }}") == "Enter a number."
+    assert answers["ENTITLEMENTS_BACKEND_PARAMETERS"] == raw
+
+
+def test_ask_transfers_access_silent_replay_keeps_a_spaced_service_id(monkeypatch):
+    """st-cli upgrade replays silently: a recovered URL or service ID with
+    spaces around it is kept verbatim."""
+    raw = (
+        "{'base_url': ' https://dc.example.org/e/ ', 'service_id': ' {{ dc_service_id }} ', "
+        "'api_key': '{{ vault_deploycenter_api_key }}'}"
+    )
+    script_questionary(monkeypatch, [])
+    answers = {
+        "ENTITLEMENTS_BACKEND": bootstrap._TRANSFERS_DEPLOYCENTER_BACKEND,
+        "ENTITLEMENTS_BACKEND_PARAMETERS": raw,
+    }
+    with prompts.silent_replay():
+        bootstrap._ask_transfers_access(answers, AnsibleVaultBackend(), "transfers")
     assert answers["ENTITLEMENTS_BACKEND_PARAMETERS"] == raw
 
 

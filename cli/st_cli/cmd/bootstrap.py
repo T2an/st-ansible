@@ -526,15 +526,17 @@ def _ask_transfers_scanner(
 
 
 def _ask_deploycenter_key() -> str:
-    """Prompt the DeployCenter API key. Ansible fills it in inside the quoted
-    Python literal that transfers reads, so a quote or a backslash breaks it.
-    podman-compose reads the env file with python-dotenv, which expands
-    ``${...}`` and cuts the line at `` #``."""
+    """Prompt the DeployCenter API key. It goes through Ansible (``{{``),
+    python-dotenv (``${...}``, `` #``, line breaks) and the quoted Python
+    literal transfers reads: refuse the characters any of them would change."""
     while True:
         key = _password("DEPLOYCENTER_API_KEY")
-        if not set(key) & set("'\"\\$#"):
+        if key.isprintable() and not set(key) & set(" '\"\\$#{}"):
             return key
-        ui.warn("The DeployCenter API key cannot contain a quote, a backslash, $ or #.")
+        ui.warn(
+            "The DeployCenter API key cannot contain spaces, line breaks, quotes, "
+            "a backslash, $, # or braces."
+        )
 
 
 def _ask_transfers_access(
@@ -614,20 +616,27 @@ def _ask_transfers_access(
             ui.warn("ENTITLEMENTS_BACKEND_PARAMETERS cannot be read: kept as is.")
             return
     before = dict(params)
-    params["base_url"] = _ask(
+    # _ask strips the answer: a recovered value is kept as written when the
+    # operator accepts it.
+    recalled_url = str(params.get("base_url", "")).strip()
+    base_url = _ask(
         "DeployCenter entitlements URL",
         _recall(params, "base_url"),
         placeholder="https://deploycenter.example.org/api/v1.0/entitlements/",
     )
-    if not params["base_url"].startswith("https://"):
+    if base_url != recalled_url:
+        params["base_url"] = base_url
+    if not base_url.startswith("https://"):
         ui.warn("The DeployCenter API key travels in cleartext without https.")
-    recalled_id = str(params["service_id"]) if "service_id" in params else None
+    recalled_id = str(params["service_id"]).strip() if "service_id" in params else None
     service_id = _ask(
         "DeployCenter service ID",
         _recall(params, "service_id"),
         # A recovered value is kept as is, a Jinja expression included.
         validate=lambda text: (
-            text.strip().isdecimal() or text == recalled_id or "Enter a number."
+            re.fullmatch(r"[0-9]{1,18}", text.strip()) is not None
+            or (text.strip() != "" and text.strip() == recalled_id)
+            or "Enter a number."
         ),
     )
     if service_id != recalled_id:
