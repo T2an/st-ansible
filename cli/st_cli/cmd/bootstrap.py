@@ -527,12 +527,14 @@ def _ask_transfers_scanner(
 
 def _ask_deploycenter_key() -> str:
     """Prompt the DeployCenter API key. Ansible fills it in inside the quoted
-    Python literal that transfers reads, so a quote or a backslash breaks it."""
+    Python literal that transfers reads, so a quote or a backslash breaks it.
+    podman-compose reads the env file with python-dotenv, which expands
+    ``${...}`` and cuts the line at `` #``."""
     while True:
         key = _password("DEPLOYCENTER_API_KEY")
-        if not set(key) & set("'\"\\"):
+        if not set(key) & set("'\"\\$#"):
             return key
-        ui.warn("The DeployCenter API key cannot contain a quote or a backslash.")
+        ui.warn("The DeployCenter API key cannot contain a quote, a backslash, $ or #.")
 
 
 def _ask_transfers_access(
@@ -619,12 +621,16 @@ def _ask_transfers_access(
     )
     if not params["base_url"].startswith("https://"):
         ui.warn("The DeployCenter API key travels in cleartext without https.")
+    recalled_id = str(params["service_id"]) if "service_id" in params else None
     service_id = _ask(
         "DeployCenter service ID",
         _recall(params, "service_id"),
-        validate=lambda text: text.strip().isdecimal() or "Enter a number.",
+        # A recovered value is kept as is, a Jinja expression included.
+        validate=lambda text: (
+            text.strip().isdecimal() or text == recalled_id or "Enter a number."
+        ),
     )
-    if str(params.get("service_id")) != service_id:
+    if service_id != recalled_id:
         params["service_id"] = int(service_id)
     if "api_key" in params:
         answers["DEPLOYCENTER_API_KEY"] = params["api_key"]

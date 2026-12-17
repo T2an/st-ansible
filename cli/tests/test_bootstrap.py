@@ -2316,8 +2316,8 @@ def test_ask_transfers_access_every_proconnect_agent_warns(
 
 
 def test_ask_transfers_access_rejects_a_key_that_breaks_the_literal(monkeypatch):
-    """Ansible fills the key in inside quotes: a quote or a backslash
-    would make the parameters unreadable, so the key is asked again."""
+    """Ansible fills the key in inside quotes, and python-dotenv expands ${...}
+    and cuts the line at " #": such a key is asked again."""
     warns: list[str] = []
     monkeypatch.setattr(bootstrap.ui, "warn", warns.append)
     script_questionary(
@@ -2332,6 +2332,8 @@ def test_ask_transfers_access_rejects_a_key_that_breaks_the_literal(monkeypatch)
             ("text", "DeployCenter service ID", "3"),
             ("password", "DEPLOYCENTER_API_KEY", "ab'cd"),
             ("password", "DEPLOYCENTER_API_KEY", 'ab"cd'),
+            ("password", "DEPLOYCENTER_API_KEY", "dc${TOKEN}"),
+            ("password", "DEPLOYCENTER_API_KEY", "ab #cd"),
             ("password", "DEPLOYCENTER_API_KEY", "ab\\cd"),
             ("password", "DEPLOYCENTER_API_KEY", "dc-key"),
         ],
@@ -2341,7 +2343,7 @@ def test_ask_transfers_access_rejects_a_key_that_breaks_the_literal(monkeypatch)
     assert vault_backend.component_secrets("transfers") == {
         "vault_deploycenter_api_key": "dc-key"
     }
-    assert sum("a quote or a backslash" in w for w in warns) == 3
+    assert sum("a backslash, $ or #" in w for w in warns) == 5
 
 
 def test_ask_transfers_access_deploycenter_proconnect_asks_the_siret_scope(
@@ -2433,6 +2435,44 @@ def test_ask_transfers_access_always_stores_siret(monkeypatch):
     with prompts.silent_replay():
         bootstrap._ask_transfers_access(answers, AnsibleVaultBackend(), "transfers")
     assert answers["OIDC_STORE_CLAIMS"] == "siret,organization"
+
+
+def test_ask_transfers_access_keeps_a_recovered_service_id_expression(monkeypatch):
+    """A service ID written by hand as a Jinja expression is accepted as the
+    default on an interactive replay, and the line stays verbatim."""
+    raw = (
+        "{'base_url': 'https://dc.example.org/e/', 'service_id': '{{ dc_service_id }}', "
+        "'api_key': '{{ vault_deploycenter_api_key }}'}"
+    )
+    seen = {}
+    real_ask = bootstrap._ask
+
+    def spy(label, default, **kwargs):
+        if label == "DeployCenter service ID":
+            seen["validate"] = kwargs["validate"]
+        return real_ask(label, default, **kwargs)
+
+    monkeypatch.setattr(bootstrap, "_ask", spy)
+    script_questionary(
+        monkeypatch,
+        [
+            (
+                "select",
+                "Who can use transfers?",
+                bootstrap._TRANSFERS_ACCESS_DEPLOYCENTER,
+            ),
+            ("text", "DeployCenter entitlements URL", "https://dc.example.org/e/"),
+            ("text", "DeployCenter service ID", "{{ dc_service_id }}"),
+        ],
+    )
+    answers = {
+        "ENTITLEMENTS_BACKEND": bootstrap._TRANSFERS_DEPLOYCENTER_BACKEND,
+        "ENTITLEMENTS_BACKEND_PARAMETERS": raw,
+    }
+    bootstrap._ask_transfers_access(answers, AnsibleVaultBackend(), "transfers")
+    assert seen["validate"]("{{ dc_service_id }}") is True
+    assert seen["validate"]("{{ other }}") == "Enter a number."
+    assert answers["ENTITLEMENTS_BACKEND_PARAMETERS"] == raw
 
 
 @pytest.mark.parametrize("raw", ['{"siret": null}', "{[1]: 2}"])

@@ -47,8 +47,8 @@ Access is set by `ENTITLEMENTS_BACKEND`, asked at bootstrap:
 - only the organisations entitled in DeployCenter (`DeployCenterEntitlementsBackend`).
   st-cli asks the DeployCenter entitlements URL (the full endpoint, for example
   `https://deploycenter.example.org/api/v1.0/entitlements/`), the service ID and the
-  API key, and writes `ENTITLEMENTS_BACKEND_PARAMETERS`. The key cannot contain a quote
-  or a backslash. Organisations are looked up by SIRET: st-cli adds `siret` to
+  API key, and writes `ENTITLEMENTS_BACKEND_PARAMETERS`. The key, and its OpenBao path
+  with hashi_vault, cannot contain a quote, a backslash, `$` or `#`. Organisations are looked up by SIRET: st-cli adds `siret` to
   `OIDC_STORE_CLAIMS`, and to `OIDC_RP_SCOPES` with ProConnect. With Keycloak or a
   custom provider, the `siret` claim must be in the userinfo.
 

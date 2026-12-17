@@ -72,4 +72,4 @@ flags:
     components: [transfers]
     reason: "Transfers defaults OIDC_CREATE_USER to False, so every first login was rejected. The replay writes OIDC_CREATE_USER=true when the env has no value, and asks who can use the instance when ENTITLEMENTS_BACKEND is not set: every user of the identity provider, or the organisations entitled in DeployCenter."
     warnings:
-      - "With the hashi_vault backend, choosing DeployCenter access asks the OpenBao path of DEPLOYCENTER_API_KEY: create the secret there before the deploy, without a quote or a backslash."
+      - "With the hashi_vault backend, choosing DeployCenter access asks the OpenBao path of DEPLOYCENTER_API_KEY: create the secret there before the deploy. Neither the path nor the key can contain a quote, a backslash, $ or #."
